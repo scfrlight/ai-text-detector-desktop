@@ -1,0 +1,16 @@
+# Runtime (CPU). Install torch from the CPU index first, see README.
+torch>=2.3,<2.7
+transformers>=4.44,<4.50
+tokenizers>=0.19
+safetensors>=0.4
+huggingface_hub>=0.24
+sentencepiece>=0.2
+numpy>=1.26,<2.3
+scikit-learn>=1.4
+xgboost>=2.0
+PySide6>=6.6
+python-docx>=1.1
+pypdf>=4.0
+pdfplumber>=0.11
+reportlab>=4.0
+lingua-language-detector>=2.0

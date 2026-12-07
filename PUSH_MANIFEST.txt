@@ -1,0 +1,78 @@
+# PUSH_MANIFEST: repo-relative paths to commit (UTF-8 text only, each < 1 MB), in order.
+# Generated from `git ls-files` at commit 2352c36 (+ this file in batch 1).
+# Batch headers are the commit messages.
+
+## Batch 1: Add MIT license, README, requirements and packaging
+PUSH_MANIFEST.txt
+.gitignore
+LICENSE
+README.md
+app.py
+packaging/aitd.spec
+requirements-ci.txt
+requirements-dev.txt
+requirements.txt
+samples/non-native/README.md
+samples/non-native/ai/.gitkeep
+samples/non-native/human/.gitkeep
+
+## Batch 14: Add aitd package: plugin detectors, ensemble, calibration, UI, reports, history
+aitd/__init__.py
+aitd/analyzer.py
+aitd/cli.py
+aitd/config.py
+aitd/detectors/__init__.py
+aitd/detectors/_common.py
+aitd/detectors/base.py
+aitd/detectors/binoculars.py
+aitd/detectors/embedding.py
+aitd/detectors/fast_detectgpt.py
+aitd/detectors/perplexity.py
+aitd/detectors/stylometry.py
+aitd/detectors/xlmr_classifier.py
+aitd/embeddings.py
+aitd/ensemble.py
+aitd/features/__init__.py
+aitd/features/stylometry.py
+aitd/history.py
+aitd/i18n.py
+aitd/langdetect.py
+aitd/linear.py
+aitd/lm.py
+aitd/models_download.py
+aitd/parsers.py
+aitd/report.py
+aitd/text_utils.py
+aitd/ui/__init__.py
+aitd/ui/main_window.py
+
+## Batch 44: Add research pipeline: data, generation, LM comparison, training and evaluation
+research/__init__.py
+research/compare_lms.py
+research/extract_features.py
+research/finetune_xlmr.py
+research/make_report.py
+research/metrics.py
+research/non_native_benchmark.py
+research/non_native_generate.py
+research/train_eval.py
+research/xlmr_predict.py
+
+## Batch 56: Add tests, docs, results and figures
+docs/data_card.md
+docs/related_work.md
+docs/results/xlmr_finetune_main.json
+tests/conftest.py
+tests/fixtures/ai_en_hc3.txt
+tests/fixtures/examples.py
+tests/fixtures/human_en_hc3.txt
+tests/fixtures/human_sk_wiki.txt
+tests/test_analyzer_misc.py
+tests/test_ensemble_calibration.py
+tests/test_lm_math.py
+tests/test_non_native.py
+tests/test_parsers.py
+tests/test_plugin_interface.py
+
+## Batch 72: Add GitHub Actions CI (pytest + Windows PyInstaller build)
+.github/workflows/ci.yml

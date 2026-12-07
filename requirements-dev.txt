@@ -1,0 +1,11 @@
+-r requirements.txt
+pytest>=8.0
+pyinstaller>=6.6
+# research pipeline only
+pandas>=2.1
+pyarrow>=15
+requests>=2.31
+datasets>=2.19
+sacremoses
+accelerate
+llama-cpp-python>=0.3   # optional: GGUF generators (Qwen2.5-7B-Instruct Q4_K_M); CPU wheels at https://abetlen.github.io/llama-cpp-python/whl/cpu

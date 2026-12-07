@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Build artefacts (PyInstaller)
+build/
+dist/
+
+# Large local artefacts: models, datasets, caches (never commit)
+.hf_cache/
+model_cache/
+/data/
+runs/
+*.safetensors
+*.bin
+*.pt
+*.pkl
+*.joblib
+*.parquet
+*.gz
+
+# Real student texts must never be pushed (public repo)
+samples/non-native/**
+!samples/non-native/README.md
+!samples/non-native/human/
+!samples/non-native/ai/
+!samples/non-native/human/.gitkeep
+!samples/non-native/ai/.gitkeep
+
+# Local app state
+*.sqlite3
+*.db
+.env
