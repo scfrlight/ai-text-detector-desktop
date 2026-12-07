@@ -33,7 +33,14 @@ def load_causal(model_id: str):
               local_files_only=_offline())
     tok = AutoTokenizer.from_pretrained(model_id, **kw)
     dtype = torch.bfloat16 if os.environ.get("AITD_DTYPE", "bf16") == "bf16" else torch.float32
-    model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=dtype, **kw).eval()
+    from transformers import AutoConfig
+
+    cfg = AutoConfig.from_pretrained(model_id, **kw)
+    if getattr(cfg, "model_type", "") == "gptj" and cfg.rotary_dim > cfg.n_embd // cfg.n_head:
+        # Milos/slovak-gpt-j-162M ships rotary_dim=64 with head_dim=48, which transformers rejects at the first forward pass.
+        # Rotating the whole head (48) gives the lowest Slovak perplexity of the values tried (48: 52, 32: 68, 16: 195).
+        cfg.rotary_dim = cfg.n_embd // cfg.n_head
+    model = AutoModelForCausalLM.from_pretrained(model_id, config=cfg, torch_dtype=dtype, **kw).eval()
     return tok, model
 
 

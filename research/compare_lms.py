@@ -34,6 +34,7 @@ CANDIDATES = {
     "qwen2.5-0.5B pair": ("Qwen/Qwen2.5-0.5B", "Qwen/Qwen2.5-0.5B-Instruct"),
     "qwen2.5-1.5B pair": ("Qwen/Qwen2.5-1.5B", "Qwen/Qwen2.5-1.5B-Instruct"),
     "salamandra-2b pair": ("BSC-LT/salamandra-2b", "BSC-LT/salamandra-2b-instruct"),
+    "salamandra-2b (base only)": ("BSC-LT/salamandra-2b", None),
     "gemma-2-2b pair": ("google/gemma-2-2b", "google/gemma-2-2b-it"),
     "slovakbert (MLM)": ("gerulata/slovakbert", "mlm"),
 }
@@ -87,7 +88,8 @@ def main() -> None:
     texts = [r["text"] for r in sub]
     outdir = ROOT / "data" / "compare"
     outdir.mkdir(parents=True, exist_ok=True)
-    results = {}
+    _rf = ROOT / "docs" / "results" / "lm_comparison.json"
+    results = json.loads(_rf.read_text()) if _rf.exists() else {}  # merge: candidates can be run in separate processes
     for name in a.candidates:
         obs, perf = CANDIDATES[name]
         t0 = time.time()

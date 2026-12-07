@@ -59,7 +59,10 @@ def main():
                              [row(g, b["ensemble_isotonic"]) for g, b in dev["logo"].items()]))
         if dev.get("lodo"):
             out.append(block("Table 6. Leave-one-domain-out, classic stack (no XLM-R), test split",
-                             [row(d, b["ensemble_isotonic"]) for d, b in dev["lodo"].items()]))
+                             [row(d, b["ensemble_isotonic"]) for d, b in dev["lodo"].items()]) +
+                       "\nReading: the classic (non-XLM-R) stack does not transfer across domains. AUROC is at or below chance when the news "
+                       "domains (bluff_news 0.41, news_stvr 0.28) are held out, because the length/lexical statistics that separate AI from human "
+                       "there are domain-specific. The XLM-R leave-one-domain-out/generator-out runs are in Table 9 (held-out AUROC column).\n")
         if dev.get("paraphrase"):
             p = dev["paraphrase"]
             out.append(block(f"Table 7. Paraphrase attack (test AI texts rewritten by a different local LLM; n = {p['n_pairs']})",
@@ -104,7 +107,14 @@ def main():
                 continue
             lines.append(f"| {k} | {v['n']} | {f(v.get('auroc_mean_ll'))} | {f(v.get('auroc_burstiness(low=AI)'))} | "
                          f"{f(v.get('auroc_fdg_whitebox'))} | {f(v.get('auroc_fdg_ref_instruct'))} | {f(v.get('auroc_binoculars(low=AI)'))} | {v['sec_per_text']:.2f} |")
+        lines.append("| salamandra-2b pair (base + instruct) | – | not run: two 2B models (~9 GB RAM) did not fit next to the fine-tuning jobs; `python research/compare_lms.py --candidates \"salamandra-2b pair\"` | | | | | |")
         lines.append("| gemma-2-2b pair | – | not run: gated on Hugging Face (licence + `huggingface-cli login`) | | | | | |")
+        lines += ["", "Chosen: **Qwen2.5-1.5B / -Instruct** (Apache-2.0, best Binoculars and white-box Fast-DetectGPT AUROC among the candidates that "
+                  "share a tokenizer pair; Salamandra-2b base has a marginally higher mean log-likelihood AUROC but no reference model was run). "
+                  "All zero-shot criteria are weak on Slovak (AUROC 0.48-0.64), which is why the fine-tuned XLM-R carries the ensemble. "
+                  "slovak-gpt-j-162M ships `rotary_dim=64` with head_dim 48 and fails in transformers; `aitd/lm.py` sets `rotary_dim=48` "
+                  "(Slovak perplexity 52 vs 68 for 32 and 195 for 16). SlovakBERT PLL (each token masked in turn) is far slower than the LMs "
+                  "(about 10 s per text on this CPU)."]
         out.append("\n".join(lines) + "\n")
     nn = J("non_native_results.json")
     out.append("**Non-native Slovak writers:** " + ("not measured; run `python research/non_native_benchmark.py` after adding texts "

@@ -178,16 +178,78 @@ only for the optional English weights used by the research scripts; the app alwa
 
 Sealed holdout: **not opened yet** (`python research/train_eval.py --lm-tag qwen15 --unseal`).
 
+**Table 4. Development test split (n = 696)**
+
+| Method / subset | n (AI/human) | AUROC [95% CI] | TPR@1%FPR [95% CI] | F1@0.5 [95% CI] | FPR@0.5 [95% CI] | FPR@0.65 | ECE [95% CI] |
+|---|---|---|---|---|---|---|---|
+| xlmr_classifier | 440/256 | 0.893 [0.865, 0.920] | 0.134 [0.011, 0.215] | 0.869 [0.846, 0.890] | 0.449 [0.387, 0.512] | 0.000 | 0.246 [0.221, 0.272] |
+| stylometry | 440/256 | 0.584 [0.541, 0.631] | 0.018 [0.002, 0.063] | 0.168 [0.124, 0.212] | 0.066 [0.037, 0.098] | 0.008 | 0.332 [0.299, 0.366] |
+| perplexity | 440/256 | 0.816 [0.784, 0.848] | 0.125 [0.058, 0.234] | 0.371 [0.320, 0.421] | 0.031 [0.012, 0.054] | 0.000 | 0.270 [0.244, 0.303] |
+| binoculars | 440/256 | 0.736 [0.699, 0.769] | 0.143 [0.034, 0.264] | 0.371 [0.320, 0.421] | 0.012 [0.000, 0.027] | 0.000 | 0.296 [0.267, 0.327] |
+| fast_detectgpt | 440/256 | 0.650 [0.606, 0.690] | 0.064 [0.024, 0.135] | 0.135 [0.093, 0.176] | 0.012 [0.000, 0.027] | 0.000 | 0.316 [0.285, 0.349] |
+| embedding | 440/256 | 0.855 [0.823, 0.885] | 0.082 [0.007, 0.122] | 0.579 [0.533, 0.619] | 0.082 [0.051, 0.120] | 0.059 | 0.330 [0.303, 0.364] |
+| ensemble_uncalibrated | 440/256 | 0.929 [0.906, 0.949] | 0.200 [0.038, 0.333] | 0.760 [0.725, 0.792] | 0.059 [0.033, 0.088] | 0.039 | 0.237 [0.215, 0.262] |
+| ensemble_platt | 440/256 | 0.929 [0.906, 0.949] | 0.200 [0.038, 0.333] | 0.759 [0.723, 0.791] | 0.059 [0.033, 0.088] | 0.055 | 0.222 [0.198, 0.250] |
+| ensemble_isotonic | 440/256 | 0.922 [0.900, 0.943] | 0.159 [0.000, 0.316] | 0.757 [0.721, 0.790] | 0.059 [0.033, 0.088] | 0.039 | 0.236 [0.212, 0.265] |
+| ensemble without XLM-R (isotonic) | 440/256 | 0.884 [0.857, 0.908] | 0.073 [0.000, 0.205] | 0.735 [0.698, 0.769] | 0.098 [0.063, 0.134] | 0.043 | 0.282 [0.254, 0.313] |
+
+**Table 5. Leave-one-generator-family-out, classic stack (no XLM-R), test split**
+
+| Method / subset | n (AI/human) | AUROC [95% CI] | TPR@1%FPR [95% CI] | F1@0.5 [95% CI] | FPR@0.5 [95% CI] | FPR@0.65 | ECE [95% CI] |
+|---|---|---|---|---|---|---|---|
+| chatgpt | 45/256 | 0.859 [0.797, 0.904] | 0.089 [0.000, 0.288] | 0.355 [0.215, 0.490] | 0.023 [0.008, 0.043] | 0.008 | 0.047 [0.028, 0.087] |
+| deepseek | 16/256 | 0.874 [0.826, 0.924] | 0.000 [0.000, 0.000] | 0.194 [0.000, 0.388] | 0.047 [0.023, 0.070] | 0.027 | 0.055 [0.031, 0.077] |
+| gemini | 351/256 | 0.889 [0.863, 0.917] | 0.026 [0.000, 0.082] | 0.737 [0.700, 0.777] | 0.102 [0.070, 0.141] | 0.027 | 0.278 [0.246, 0.308] |
+| qwen | 14/256 | 0.846 [0.757, 0.910] | 0.000 [0.000, 0.000] | 0.207 [0.000, 0.384] | 0.047 [0.023, 0.071] | 0.047 | 0.061 [0.038, 0.089] |
+| salamandra | 11/256 | 0.701 [0.523, 0.873] | 0.000 [0.000, 0.231] | 0.065 [0.000, 0.188] | 0.074 [0.043, 0.105] | 0.016 | 0.056 [0.039, 0.089] |
+
+**Table 6. Leave-one-domain-out, classic stack (no XLM-R), test split**
+
+| Method / subset | n (AI/human) | AUROC [95% CI] | TPR@1%FPR [95% CI] | F1@0.5 [95% CI] | FPR@0.5 [95% CI] | FPR@0.65 | ECE [95% CI] |
+|---|---|---|---|---|---|---|---|
+| bluff_news | 48/59 | 0.405 [0.301, 0.520] | 0.000 [0.000, 0.000] | 0.037 [0.000, 0.122] | 0.085 [0.016, 0.162] | 0.085 | 0.434 [0.324, 0.548] |
+| hc3_mt | 18/18 | 0.679 [0.534, 0.817] | 0.000 [0.000, 0.333] | 0.333 [0.100, 0.526] | 0.111 [0.000, 0.278] | 0.111 | 0.303 [0.245, 0.369] |
+| news_stvr | 13/13 | 0.284 [0.114, 0.527] | 0.000 [0.000, 0.000] | 0.333 [0.083, 0.588] | 0.538 [0.308, 0.769] | 0.538 | 0.459 [0.264, 0.653] |
+| web | 6/69 | 0.813 [0.700, 0.921] | 0.000 [0.000, 0.087] | 0.370 [0.140, 0.560] | 0.232 [0.145, 0.333] | 0.217 | 0.241 [0.179, 0.312] |
+| wiki | 5/97 | 0.628 [0.397, 0.881] | 0.000 [0.000, 0.000] | 0.182 [0.000, 0.393] | 0.155 [0.082, 0.227] | 0.031 | 0.147 [0.099, 0.207] |
+
+Reading: the classic (non-XLM-R) stack does not transfer across domains. AUROC is at or below chance when the news domains (bluff_news 0.41, news_stvr 0.28) are held out, because the length/lexical statistics that separate AI from human there are domain-specific. The XLM-R leave-one-domain-out/generator-out runs are in Table 9 (held-out AUROC column).
+
+**Table 7. Paraphrase attack (test AI texts rewritten by a different local LLM; n = 60)**
+
+| Method / subset | n (AI/human) | AUROC [95% CI] | TPR@1%FPR [95% CI] | F1@0.5 [95% CI] | FPR@0.5 [95% CI] | FPR@0.65 | ECE [95% CI] |
+|---|---|---|---|---|---|---|---|
+| before: ensemble_isotonic | 60/256 | 0.931 [0.897, 0.962] | 0.367 [0.000, 0.556] | 0.770 [0.692, 0.844] | 0.059 [0.034, 0.087] | 0.039 | 0.031 [0.022, 0.063] |
+| before: xlmr_classifier | 60/256 | 0.902 [0.862, 0.940] | 0.283 [0.050, 0.436] | 0.485 [0.415, 0.552] | 0.449 [0.390, 0.512] | 0.000 | 0.274 [0.242, 0.309] |
+| after: ensemble_isotonic | 60/256 | 0.874 [0.820, 0.920] | 0.317 [0.000, 0.439] | 0.611 [0.505, 0.706] | 0.059 [0.034, 0.087] | 0.039 | 0.052 [0.029, 0.089] |
+| after: xlmr_classifier | 60/256 | 0.855 [0.805, 0.903] | 0.150 [0.034, 0.254] | 0.478 [0.409, 0.546] | 0.449 [0.390, 0.512] | 0.000 | 0.271 [0.237, 0.307] |
+
+**Table 8. Test split by length (ensemble, isotonic)**
+
+| Method / subset | n (AI/human) | AUROC [95% CI] | TPR@1%FPR [95% CI] | F1@0.5 [95% CI] | FPR@0.5 [95% CI] | FPR@0.65 | ECE [95% CI] |
+|---|---|---|---|---|---|---|---|
+| 0-150 words | 19/63 | 0.949 [0.880, 0.992] | 0.526 [0.311, 0.844] | 0.800 [0.596, 0.916] | 0.032 [0.000, 0.093] | 0.000 | 0.045 [0.023, 0.106] |
+| 150-250 words | 32/78 | 0.918 [0.859, 0.966] | 0.312 [0.175, 0.733] | 0.814 [0.700, 0.900] | 0.038 [0.000, 0.092] | 0.038 | 0.073 [0.044, 0.135] |
+| 250-10000 words | 389/115 | 0.898 [0.857, 0.933] | 0.136 [0.000, 0.309] | 0.749 [0.714, 0.785] | 0.087 [0.038, 0.142] | 0.061 | 0.312 [0.282, 0.349] |
+
 **Table 9. XLM-R fine-tunes (FacebookAI/xlm-roberta-base, CPU)**
 
 | run | excluded | N train | epochs | steps | train time | dev AUROC (test split, calibrated) | held-out AUROC |
 |---|---|---|---|---|---|---|---|
 | main | – | 915 | 2.0 | 116 | 16.2 min | 0.889 [0.862, 0.916] | – |
 
-**Pending (not measured yet):**
-* Per-detector, ensemble, leave-one-family/domain-out and paraphrase tables: `python research/compare_lms.py --n-per-class 100 --max-tokens 256 && python research/extract_features.py --inputs data/dataset.jsonl data/raw/para_attack.jsonl && python research/train_eval.py --lm-tag qwen15` (running in `runs/post2.sh`).
-* XLM-R leave-one-generator-family-out (gemini, chatgpt, deepseek, salamandra) and leave-one-domain-out (bluff_news, news_stvr, hc3_mt, wiki, web): `python research/finetune_xlmr.py --max-len 256 --epochs 2 --exclude-family <family> --tag logo_<family>` and `--exclude-domain <domain> --tag lodo_<domain>` (queued in `runs/post2.sh`).
-* Sealed holdout, opened once: `python research/train_eval.py --lm-tag qwen15 --unseal`.
+**Table 10. Candidate LMs on Slovak (train split, balanced subsample, 256 tokens)**
+
+| candidate | n | AUROC mean log-lik | AUROC burstiness | AUROC Fast-DetectGPT (white-box) | AUROC Fast-DetectGPT (instruct ref) | AUROC Binoculars | s/text |
+|---|---|---|---|---|---|---|---|
+| slovak-gpt-j-162M | 200 | 0.482 | 0.528 | 0.477 | – | – | 0.25 |
+| qwen2.5-0.5B pair | 200 | 0.534 | 0.510 | 0.529 | 0.522 | 0.569 | 0.82 |
+| qwen2.5-1.5B pair | 200 | 0.585 | 0.499 | 0.622 | 0.582 | 0.640 | 1.09 |
+| salamandra-2b (base only) | 200 | 0.600 | 0.526 | 0.618 | – | – | 0.92 |
+| salamandra-2b pair (base + instruct) | – | not run: two 2B models (~9 GB RAM) did not fit next to the fine-tuning jobs; `python research/compare_lms.py --candidates "salamandra-2b pair"` | | | | | |
+| gemma-2-2b pair | – | not run: gated on Hugging Face (licence + `huggingface-cli login`) | | | | | |
+
+Chosen: **Qwen2.5-1.5B / -Instruct** (Apache-2.0, best Binoculars and white-box Fast-DetectGPT AUROC among the candidates that share a tokenizer pair; Salamandra-2b base has a marginally higher mean log-likelihood AUROC but no reference model was run). All zero-shot criteria are weak on Slovak (AUROC 0.48-0.64), which is why the fine-tuned XLM-R carries the ensemble. slovak-gpt-j-162M ships `rotary_dim=64` with head_dim 48 and fails in transformers; `aitd/lm.py` sets `rotary_dim=48` (Slovak perplexity 52 vs 68 for 32 and 195 for 16). SlovakBERT PLL (each token masked in turn) is far slower than the LMs (about 10 s per text on this CPU).
 
 **Non-native Slovak writers:** not measured; run `python research/non_native_benchmark.py` after adding texts to `samples/non-native/`.
 

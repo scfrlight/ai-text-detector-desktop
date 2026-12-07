@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="340" font-family="sans-serif" font-size="11">
+<text x="160.0" y="14" text-anchor="middle" font-size="12">Test: ensemble (isotonic)</text>
+<rect x="40" y="40" width="240" height="240" fill="none" stroke="#999"/>
+<line x1="40" y1="280" x2="280" y2="40" stroke="#bbb" stroke-dasharray="4"/>
+<rect x="41.0" y="251.5" width="22.0" height="28.5" fill="#4a78c2" fill-opacity="0.75"><title>bin 0.0-0.1: n=227, frac AI=0.12</title></rect>
+<circle cx="46.2" cy="251.5" r="2.5" fill="#c0392b"/>
+<rect x="65.0" y="111.8" width="22.0" height="168.2" fill="#4a78c2" fill-opacity="0.75"><title>bin 0.1-0.2: n=127, frac AI=0.70</title></rect>
+<circle cx="83.6" cy="111.8" r="2.5" fill="#c0392b"/>
+<rect x="89.0" y="40.0" width="22.0" height="240.0" fill="#4a78c2" fill-opacity="0.75"><title>bin 0.2-0.3: n=1, frac AI=1.00</title></rect>
+<circle cx="108.6" cy="40.0" r="2.5" fill="#c0392b"/>
+<rect x="113.0" y="50.4" width="22.0" height="229.6" fill="#4a78c2" fill-opacity="0.75"><title>bin 0.3-0.4: n=23, frac AI=0.96</title></rect>
+<circle cx="120.8" cy="50.4" r="2.5" fill="#c0392b"/>
+<rect x="137.0" y="58.5" width="22.0" height="221.5" fill="#4a78c2" fill-opacity="0.75"><title>bin 0.4-0.5: n=26, frac AI=0.92</title></rect>
+<circle cx="142.8" cy="58.5" r="2.5" fill="#c0392b"/>
+<rect x="185.0" y="52.9" width="22.0" height="227.1" fill="#4a78c2" fill-opacity="0.75"><title>bin 0.6-0.7: n=149, frac AI=0.95</title></rect>
+<circle cx="198.1" cy="52.9" r="2.5" fill="#c0392b"/>
+<rect x="209.0" y="88.0" width="22.0" height="192.0" fill="#4a78c2" fill-opacity="0.75"><title>bin 0.7-0.8: n=5, frac AI=0.80</title></rect>
+<circle cx="223.9" cy="88.0" r="2.5" fill="#c0392b"/>
+<rect x="233.0" y="54.1" width="22.0" height="225.9" fill="#4a78c2" fill-opacity="0.75"><title>bin 0.8-0.9: n=68, frac AI=0.94</title></rect>
+<circle cx="249.6" cy="54.1" r="2.5" fill="#c0392b"/>
+<rect x="257.0" y="46.9" width="22.0" height="233.1" fill="#4a78c2" fill-opacity="0.75"><title>bin 0.9-1.0: n=70, frac AI=0.97</title></rect>
+<circle cx="267.2" cy="46.9" r="2.5" fill="#c0392b"/>
+<text x="40" y="294" text-anchor="middle">0</text>
+<text x="34" y="284" text-anchor="end">0</text>
+<text x="160.0" y="294" text-anchor="middle">0.5</text>
+<text x="34" y="164.0" text-anchor="end">0.5</text>
+<text x="280" y="294" text-anchor="middle">1</text>
+<text x="34" y="44" text-anchor="end">1</text>
+<text x="160.0" y="314" text-anchor="middle">predicted P(AI)</text>
+<text x="12" y="160.0" text-anchor="middle" transform="rotate(-90 12 160.0)">observed fraction AI</text>
+<text x="160.0" y="334" text-anchor="middle">ECE = 0.236, n = 696</text>
+</svg>

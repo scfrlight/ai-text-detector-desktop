@@ -1,0 +1,1 @@
+{"model":{"type":"standardized_logreg","features":["binoculars"],"mean":[1.0307639095251058],"scale":[0.05516093482480083],"coef":[-0.7740135335019497],"intercept":-0.9111509149433413,"calibrator":{"kind":"identity","x":[],"y":[],"a":1.0,"b":0.0},"meta":{}},"meta":{"trained":"2026-12-07","lm_tag":"qwen15","n_train":915,"n_calib":284,"fdg_key":"fdg_self"}}

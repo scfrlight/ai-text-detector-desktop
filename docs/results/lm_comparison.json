@@ -1,0 +1,94 @@
+{
+ "slovak-gpt-j-162M": {
+  "auroc_mean_ll": 0.4818,
+  "auroc_burstiness(low=AI)": 0.528,
+  "auroc_fdg_whitebox": 0.4767,
+  "sec_per_text": 0.25288832306861875,
+  "n": 200,
+  "models": [
+   "Milos/slovak-gpt-j-162M",
+   null
+  ],
+  "per_generator_auroc[mean_ll]": {
+   "CohereForAI_aya-expanse-32b": 0.3733333333333333,
+   "Qwen_Qwen3-Next-80B-A3B-Instruct": 0.2157142857142857,
+   "chatgpt": 0.8008,
+   "deepseek": 0.5105882352941177,
+   "deepseek-ai_DeepSeek-R1-Distill-Llama-70B": 0.12,
+   "deepseek-ai_DeepSeek-R1-Turbo": 0.11250000000000002,
+   "gpt-4.1": 0.30266666666666664,
+   "meta-llama_Llama-4-Maverick-17B-128E-Instruct-FP8": 0.3425,
+   "salamandra-2b-instruct": 0.6477777777777778
+  }
+ },
+ "qwen2.5-0.5B pair": {
+  "auroc_mean_ll": 0.5336000000000001,
+  "auroc_burstiness(low=AI)": 0.5102,
+  "auroc_fdg_whitebox": 0.5289,
+  "auroc_fdg_ref_instruct": 0.522,
+  "auroc_binoculars(low=AI)": 0.5691,
+  "sec_per_text": 0.8192616820335388,
+  "n": 200,
+  "models": [
+   "Qwen/Qwen2.5-0.5B",
+   "Qwen/Qwen2.5-0.5B-Instruct"
+  ],
+  "per_generator_auroc[binoculars]": {
+   "CohereForAI_aya-expanse-32b": 0.61,
+   "Qwen_Qwen3-Next-80B-A3B-Instruct": 0.4414285714285714,
+   "chatgpt": 0.8887999999999999,
+   "deepseek": 0.51,
+   "deepseek-ai_DeepSeek-R1-Distill-Llama-70B": 0.44999999999999996,
+   "deepseek-ai_DeepSeek-R1-Turbo": 0.4125,
+   "gpt-4.1": 0.32433333333333336,
+   "meta-llama_Llama-4-Maverick-17B-128E-Instruct-FP8": 0.48,
+   "salamandra-2b-instruct": 0.8166666666666667
+  }
+ },
+ "qwen2.5-1.5B pair": {
+  "auroc_mean_ll": 0.5851999999999999,
+  "auroc_burstiness(low=AI)": 0.4986,
+  "auroc_fdg_whitebox": 0.6217,
+  "auroc_fdg_ref_instruct": 0.5823000000000002,
+  "auroc_binoculars(low=AI)": 0.6403,
+  "sec_per_text": 1.0875210523605348,
+  "n": 200,
+  "models": [
+   "Qwen/Qwen2.5-1.5B",
+   "Qwen/Qwen2.5-1.5B-Instruct"
+  ],
+  "per_generator_auroc[binoculars]": {
+   "CohereForAI_aya-expanse-32b": 0.6433333333333334,
+   "Qwen_Qwen3-Next-80B-A3B-Instruct": 0.32285714285714284,
+   "chatgpt": 0.8896000000000001,
+   "deepseek": 0.7658823529411765,
+   "deepseek-ai_DeepSeek-R1-Distill-Llama-70B": 0.5900000000000001,
+   "deepseek-ai_DeepSeek-R1-Turbo": 0.4425,
+   "gpt-4.1": 0.4106666666666667,
+   "meta-llama_Llama-4-Maverick-17B-128E-Instruct-FP8": 0.6975,
+   "salamandra-2b-instruct": 0.79
+  }
+ },
+ "salamandra-2b (base only)": {
+  "auroc_mean_ll": 0.6,
+  "auroc_burstiness(low=AI)": 0.5264,
+  "auroc_fdg_whitebox": 0.6175,
+  "sec_per_text": 0.9236891198158265,
+  "n": 200,
+  "models": [
+   "BSC-LT/salamandra-2b",
+   null
+  ],
+  "per_generator_auroc[mean_ll]": {
+   "CohereForAI_aya-expanse-32b": 0.3333333333333333,
+   "Qwen_Qwen3-Next-80B-A3B-Instruct": 0.3457142857142857,
+   "chatgpt": 0.8635999999999999,
+   "deepseek": 0.8035294117647058,
+   "deepseek-ai_DeepSeek-R1-Distill-Llama-70B": 0.050000000000000044,
+   "deepseek-ai_DeepSeek-R1-Turbo": 0.14,
+   "gpt-4.1": 0.37933333333333336,
+   "meta-llama_Llama-4-Maverick-17B-128E-Instruct-FP8": 0.49250000000000005,
+   "salamandra-2b-instruct": 0.818888888888889
+  }
+ }
+}

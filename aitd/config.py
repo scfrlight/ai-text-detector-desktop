@@ -34,7 +34,7 @@ def model_cache_dir() -> Path:
 
 
 # Models (all Apache-2.0 / MIT, no Hugging Face login required) -----------------
-# Chosen by the Slovak comparison in research/compare_lms.py (see README, Table 2).
+# Chosen by the Slovak comparison in research/compare_lms.py (see README, Table 10).
 MODELS = {
     # causal LM for perplexity / burstiness (statistical detector)
     "ppl_lm": "Qwen/Qwen2.5-1.5B",
