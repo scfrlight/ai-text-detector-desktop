@@ -26,8 +26,13 @@ def _load(path: str):
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
+    from ..compact import COMPACT_NAME, load_compact_model
+
     tok = AutoTokenizer.from_pretrained(path)
-    model = AutoModelForSequenceClassification.from_pretrained(path).eval()
+    if (Path(path) / COMPACT_NAME).exists() and not any(Path(path).glob("model.safetensors")):
+        model = load_compact_model(path)
+    else:
+        model = AutoModelForSequenceClassification.from_pretrained(path).eval()
     cfg_p = Path(path) / "aitd_calibration.json"
     cfg = json.loads(cfg_p.read_text()) if cfg_p.exists() else {}
     torch.set_num_threads(max(1, torch.get_num_threads()))
@@ -36,7 +41,7 @@ def _load(path: str):
 
 def available(path: Path | None = None) -> bool:
     p = path or config.xlmr_dir()
-    return (p / "config.json").exists() and any(p.glob("*.safetensors"))
+    return (p / "config.json").exists() and any(p.glob("*.safetensors"))  # model.safetensors or model.compact.safetensors
 
 
 class XLMRClassifierDetector(Detector):

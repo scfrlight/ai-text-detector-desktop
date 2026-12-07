@@ -1,0 +1,59 @@
+{
+ "n_test": 696,
+ "n_ai": 440,
+ "n_human": 256,
+ "variants": {
+  "fp32": {
+   "file": "model.safetensors",
+   "size_mb": 1060.7,
+   "auroc_raw": 0.8930087002840911,
+   "auroc_calibrated": 0.8890846946022727,
+   "mean_abs_dp_vs_fp32": 0.0,
+   "sec_per_text": 0.12377635055574877,
+   "auroc_delta_raw": 0.0,
+   "auroc_delta_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "fp16-storage": {
+   "file": "model.fp16.safetensors",
+   "size_mb": 530.4,
+   "auroc_raw": 0.8929066051136365,
+   "auroc_calibrated": 0.8894886363636363,
+   "mean_abs_dp_vs_fp32": 0.0002505937912340822,
+   "sec_per_text": 0.11267237142584789,
+   "auroc_delta_raw": -0.00010209517045456362,
+   "auroc_delta_ci95": [
+    -0.00023102322131499654,
+    1.7606837603467705e-05
+   ]
+  },
+  "int8-linear": {
+   "file": "model.int8_linear.pt",
+   "size_mb": 816.1,
+   "auroc_raw": 0.8065074573863638,
+   "auroc_calibrated": 0.7651012073863637,
+   "mean_abs_dp_vs_fp32": 0.07614726810876665,
+   "sec_per_text": 0.04454474510817692,
+   "auroc_delta_raw": -0.08650124289772732,
+   "auroc_delta_ci95": [
+    -0.10978458710693535,
+    -0.0617543155355073
+   ]
+  },
+  "int8-linear+emb": {
+   "file": "model.int8_linear_emb.pt",
+   "size_mb": 268.7,
+   "auroc_raw": 0.8046253551136363,
+   "auroc_calibrated": 0.7639692826704546,
+   "mean_abs_dp_vs_fp32": 0.07584657565016172,
+   "sec_per_text": 0.06224256582643794,
+   "auroc_delta_raw": -0.08838334517045476,
+   "auroc_delta_ci95": [
+    -0.11483897180054392,
+    -0.06071877112162516
+   ]
+  }
+ }
+}

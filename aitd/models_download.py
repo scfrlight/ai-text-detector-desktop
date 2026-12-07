@@ -70,9 +70,51 @@ def download_all(progress: Callable[[str, int, int, int, int], None] | None = No
             progress(f"{repo}/{fn}", i, len(files), done, total)
         hf_hub_download(repo, fn, cache_dir=cache)
         done += size
+    download_xlmr(progress)
     if progress:
         progress("done", len(files), len(files), total, total)
     _marker().write_text(json.dumps({"models": required_models()}))
+
+
+def download_xlmr(progress: Callable[[str, int, int, int, int], None] | None = None) -> bool:
+    """Fetch the fine-tuned XLM-R Slovak detector if it is not installed and a source is configured.
+
+    Source (first match): config.XLMR_HF_REPO (Hugging Face model repo id) or config.XLMR_URL (a .zip
+    containing the model folder). Returns True if the weights are available afterwards.
+    """
+    from .detectors.xlmr_classifier import available
+
+    dest = config.xlmr_dir()
+    if available(dest):
+        return True
+    if config.XLMR_HF_REPO:
+        from huggingface_hub import snapshot_download
+
+        if progress:
+            progress(config.XLMR_HF_REPO, 1, 1, 0, 1)
+        snapshot_download(config.XLMR_HF_REPO, local_dir=str(dest))
+    elif config.XLMR_URL:
+        import io
+        import zipfile
+
+        import requests
+
+        dest.mkdir(parents=True, exist_ok=True)
+        with requests.get(config.XLMR_URL, stream=True, timeout=60) as r:
+            r.raise_for_status()
+            total = int(r.headers.get("content-length", 0))
+            buf, done = io.BytesIO(), 0
+            for chunk in r.iter_content(1 << 20):
+                buf.write(chunk)
+                done += len(chunk)
+                if progress:
+                    progress("xlmr-sk-detector.zip", 1, 1, done, total or done)
+        zipfile.ZipFile(buf).extractall(dest)
+        inner = [p for p in dest.iterdir() if p.is_dir() and (p / "config.json").exists()]
+        if inner and not (dest / "config.json").exists():
+            for f in inner[0].iterdir():
+                f.rename(dest / f.name)
+    return available(dest)
 
 
 def enable_offline() -> None:

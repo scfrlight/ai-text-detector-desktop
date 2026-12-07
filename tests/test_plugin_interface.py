@@ -73,3 +73,24 @@ def test_xlmr_tiny_model_roundtrip(tmp_path, human_sk):
     _load.cache_clear()
     r = XLMRClassifierDetector(model_dir=str(tmp_path)).score(human_sk, "sk")
     assert r.details["calibrated"] is True and 0 <= r.prob_ai <= 1 and r.per_span_scores
+
+
+def test_compact_weights_roundtrip(tmp_path, human_sk):
+    """int8-embedding + fp16 storage loads back and predicts almost identically to fp32."""
+    torch = pytest.importorskip("torch")
+    from transformers import XLMRobertaConfig, XLMRobertaForSequenceClassification
+
+    from aitd.compact import COMPACT_NAME, load_compact_model, save_compact
+
+    torch.manual_seed(0)
+    cfg = XLMRobertaConfig(vocab_size=64, hidden_size=16, num_hidden_layers=1, num_attention_heads=2, intermediate_size=32,
+                           max_position_embeddings=64, num_labels=2, pad_token_id=1)
+    m = XLMRobertaForSequenceClassification(cfg).eval()
+    m.save_pretrained(tmp_path, safe_serialization=True)
+    (tmp_path / "model.safetensors").unlink()
+    save_compact(m, tmp_path / COMPACT_NAME)
+    m2 = load_compact_model(tmp_path)
+    ids = torch.randint(3, 60, (2, 12))
+    with torch.no_grad():
+        a, b = m(input_ids=ids).logits, m2(input_ids=ids).logits
+    assert torch.allclose(a, b, atol=5e-2)

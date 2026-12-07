@@ -132,7 +132,7 @@ def main() -> None:
             res = {"error": f"{type(e).__name__}: {str(e)[:300]}"}
         results[name] = res
         print(name, json.dumps(res, indent=1), flush=True)
-    (ROOT / "docs" / "results" / "lm_comparison.json").write_text(json.dumps(results, indent=1))
+        (ROOT / "docs" / "results" / "lm_comparison.json").write_text(json.dumps(results, indent=1))
 
 
 if __name__ == "__main__":

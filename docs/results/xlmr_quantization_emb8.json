@@ -1,0 +1,13 @@
+{
+ "variant": "int8-embedding(per-row)+fp16-rest, dequantised on load",
+ "size_mb": 347.7,
+ "auroc_raw": 0.8928622159090909,
+ "auroc_calibrated": 0.8894353693181818,
+ "auroc_fp32_raw": 0.8930087002840911,
+ "mean_abs_dp": 0.000274173144636483,
+ "auroc_delta_ci95": [
+  -0.0003534764337076696,
+  8.877840909088386e-06
+ ],
+ "n_test": 696
+}

@@ -8,6 +8,7 @@ from PyInstaller.utils.hooks import collect_data_files, collect_submodules, copy
 
 ROOT = Path(SPECPATH).resolve().parent
 
+(ROOT / "aitd" / "weights").mkdir(exist_ok=True)  # may contain only README.md in a fresh checkout
 datas = [(str(ROOT / "aitd" / "weights"), "aitd/weights")]
 datas += collect_data_files("transformers", include_py_files=False)
 datas += collect_data_files("lingua")
@@ -20,14 +21,19 @@ for pkg in ("transformers", "tokenizers", "huggingface_hub", "safetensors", "tor
         pass
 datas += collect_data_files("xgboost")
 
-hidden = collect_submodules("aitd.detectors") + [
+# collect_submodules() runs in an isolated process that cannot always import the project package,
+# so the built-in plugins and local modules are listed explicitly.
+hidden = [f"aitd.detectors.{n}" for n in ("base", "_common", "xlmr_classifier", "stylometry", "perplexity", "binoculars",
+                                           "fast_detectgpt", "embedding")] + [
+    "aitd.lm", "aitd.embeddings", "aitd.linear", "aitd.features.stylometry", "aitd.langdetect", "aitd.report",
+    "aitd.history", "aitd.models_download", "aitd.ui.main_window", "reportlab.pdfbase.ttfonts",
     "transformers.models.qwen2", "transformers.models.bert", "transformers.models.xlm_roberta",
     "sklearn.utils._typedefs", "lingua",
 ]
 
 a = Analysis([str(ROOT / "app.py")], pathex=[str(ROOT)], binaries=[], datas=datas, hiddenimports=hidden,
              hookspath=[], runtime_hooks=[], excludes=["matplotlib", "IPython", "tkinter", "pandas", "datasets",
-                                                       "torchvision", "torchaudio", "tensorflow", "jax"],
+                                                       "torchvision", "torchaudio", "tensorflow", "jax", "pyarrow", "nvidia", "triton"],
              noarchive=False)
 pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name="ai-text-detector", console=False, upx=False)

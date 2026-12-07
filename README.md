@@ -100,6 +100,43 @@ scores of the detectors.
   download on first run, publish the folder as a Hugging Face model repo and set `AITD_XLMR_HF_REPO=<user>/<repo>`
   (or `XLMR_HF_REPO` in `aitd/config.py`), or host a .zip of the folder and set `AITD_XLMR_URL`.
 
+### 2.2.1 Weight size and distribution
+
+The fine-tuned XLM-R is ~1.1 GB in fp32. Of its 278M parameters, 192M are the 250k-token embedding matrix, so
+most of the saving comes from compressing the embeddings. Measured on the Slovak development test split
+(n = 696: 440 AI / 256 human; `research/quantize_xlmr.py`, `research/quantize_xlmr_emb.py`;
+the last column is the paired bootstrap 95% CI of the AUROC difference to fp32, raw probabilities):
+
+| Variant | Size | AUROC (raw P) | AUROC (calibrated) | ΔAUROC vs fp32 [95% CI] | Verdict |
+|---|---|---|---|---|---|
+| fp32 (original `model.safetensors`) | 1061 MB | 0.8930 | 0.8891 | +0.0000 to +0.0000 | reference |
+| fp16 storage | 530 MB | 0.8929 | 0.8895 | -0.0002 to +0.0000 | no measurable loss |
+| torch dynamic int8 (Linear layers) | 816 MB | 0.8065 | 0.7651 | -0.1098 to -0.0618 | clear loss: not used |
+| torch dynamic int8 (Linear + embeddings) | 269 MB | 0.8046 | 0.7640 | -0.1148 to -0.0607 | clear loss: not used |
+| **int8 per-row embeddings + fp16 rest (`model.compact.safetensors`, chosen)** | **348 MB** | 0.8929 | 0.8894 | -0.0004 to +0.0000 | under 500 MB, no measurable loss |
+
+Mean absolute change of P(AI) for the chosen variant: 0.00027.
+`python research/export_xlmr_compact.py` writes the compact folder, and the app loads it directly
+(`aitd/compact.py`; the folder may contain `model.compact.safetensors` instead of `model.safetensors`).
+
+**Hosting options** (nothing is uploaded by this repository; the weights are non-commercial, see §2.2):
+
+1. **Hugging Face model repo under the owner's account (recommended).** It needs the owner's HF login or a
+   write token: `huggingface-cli login`, then
+   `huggingface-cli upload <user>/ai-text-detector-sk model_cache/xlmr-sk-detector-compact .`. Set
+   `AITD_XLMR_HF_REPO=<user>/ai-text-detector-sk` (or `XLMR_HF_REPO` in `aitd/config.py`) and the app downloads the
+   folder on first run (`models_download.download_xlmr`) with a progress bar. Free, no size problem at 350 MB;
+   add the licence (CC BY-NC-SA 4.0) to the model card.
+2. **GitHub Release asset.** Zip the compact folder (about 330 MB, within GitHub's 2 GB per-asset limit), upload
+   it with an authenticated `gh release create ... xlmr-sk-detector.zip` (needs a GitHub login with write
+   access; contents cannot be uploaded through the text-only push connector), and set `AITD_XLMR_URL` (or `XLMR_URL`)
+   to the asset's download URL.
+3. **Manual placement.** Copy the folder to `%LOCALAPPDATA%\ai-text-detector-desktop\models\xlmr-sk-detector`
+   (or set `AITD_XLMR_DIR`).
+
+Until one of these is configured, the .exe still runs: the XLM-R detector reports "not available" and the ensemble
+falls back to the variant trained without it.
+
 ### 2.3 Data
 
 See [`docs/data_card.md`](docs/data_card.md). Slovak sources and domains:
